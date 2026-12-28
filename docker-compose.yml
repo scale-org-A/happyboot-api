@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  system-api:
+    image: localhost:5000/happyboot-api/system:${DRONE_BUILD_NUMBER}
+    container_name: happyboot-api-system-${DRONE_BUILD_NUMBER}
+    network_mode: over
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - "6630:8080"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - /data/happyboot-api/upload:/upload
+      - /data/happyboot-api/system/logs:/logs
+      - /etc/localtime:/etc/localtime:ro
+
+
+  consumer:
+    image: localhost:5000/happyboot-api/consumer:${DRONE_BUILD_NUMBER}
+    container_name: happyboot-api-consumer-${DRONE_BUILD_NUMBER}
+    network_mode: over
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - "6632:8080"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
